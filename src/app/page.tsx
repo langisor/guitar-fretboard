@@ -1,8 +1,8 @@
-
+import { Tuner } from '@/tuner/components/tuner';
 export default function Home() {
  return (
-  <div>
-   <h1>Home Page</h1>
+  <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
+   <Tuner />
   </div>
  );
 }
