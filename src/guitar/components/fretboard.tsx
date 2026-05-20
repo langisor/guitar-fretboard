@@ -77,15 +77,14 @@ export default function FretboardRender({
       {initialTuning.map((tuningNote, stringIdx) => (
        <div
         key={`string-${stringIdx}`}
-        className="relative flex items-center h-12 md:h-14 border-b border-slate-800/50 last:border-b-0"
+        className="relative flex items-center h-12 md:h-14 border-b border-slate-800/55 last:border-b-0"
        >
-        {/* Visual String Line */}
+        {/* Visual String Line: 
+                    Tailwind v4 allows dynamic mathematical calculation directly within brackets
+                    using `h-[calc(...)]` or standard CSS attributes via `[height:calc(...)]` */}
         <div
-         className="absolute left-0 right-0 pointer-events-none bg-linear-to-b from-slate-300 to-slate-500 shadow-sm"
-         style={{
-          height: `${1 + stringIdx * 0.4}px`, // Gradually thicker bass strings
-          opacity: 0.8
-         }}
+         className="absolute left-0 right-0 pointer-events-none bg-linear-to-b from-slate-300 to-slate-500 shadow-sm opacity-80 h-[calc(1px+var(--str-thick))] [--str-thick:calc(var(--str-idx)*0.4px)]"
+         style={{ '--str-idx': stringIdx } as React.CSSProperties}
         />
 
         {/* Open String / Tuning Label */}

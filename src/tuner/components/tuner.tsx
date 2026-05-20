@@ -7,8 +7,8 @@ import { range } from '@/tuner/lib/pitch';
 import { cn } from '@/lib/utils';
 import { Mic, MicOff, Volume2, Settings2, Play, Square } from 'lucide-react';
 
-import { Button } from '../../../ui/button';
-import { Progress } from '../../../ui/progress';
+import { Button } from '../../components/ui/button';
+import { Progress } from '../../components/ui/progress';
 import {
  Card,
  CardContent,
@@ -16,7 +16,7 @@ import {
  CardFooter,
  CardHeader,
  CardTitle,
-} from '../../../ui/card';
+} from '../../components/ui/card';
 import {
  Sheet,
  SheetContent,
@@ -24,7 +24,7 @@ import {
  SheetHeader,
  SheetTitle,
  SheetTrigger,
-} from '../../../ui/sheet';
+} from '../../components/ui/sheet';
 import {
  Select,
  SelectContent,
@@ -34,7 +34,7 @@ import {
  SelectSeparator,
  SelectTrigger,
  SelectValue,
-} from '../../../ui/select';
+} from '../../components/ui/select';
 
 const bars = Array.from({ length: range / 2 + 1 }, (_, i) => i - range / 4);
 
