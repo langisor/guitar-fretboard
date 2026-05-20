@@ -1,18 +1,32 @@
 "use client";
 
-import { Chord, Scale } from "tonal";
+import { Chord, Scale, Interval, Key, Note } from "tonal";
+
+// C major scale: C D E F G A B
+
+// Formula for major scale (intervals from the tonic):
+// W - W - H - W - W - W - H
+// where W = whole step (2 semitones), H = half step (1 semitone)
+
+// Intervals in semitones:
+// 0 (root)
+// 2 (major second)
+// 4 (major third)
+// 5 (perfect fourth)
+// 7 (perfect fifth)
+// 9 (major sixth)
+// 11 (major seventh)
 
 export default function TonalPage() {
+ const notes = Scale.get("D major").notes;
+ const intervals = notes.map((note) => Interval.distance("D", note));
+ console.log("notes", notes);
+ console.log("intervals", intervals);
 
- const scales = Scale.names();
- const majorScale = Chord.get("Cmaj7");
 
  return (
   <div className="p-20">
-   {/* <pre className="text-secondary-50">{JSON.stringify(Chord.get("Cm"), null, 2)}</pre> */}
-   {/* <pre className="text-secondary-50">{JSON.stringify(Scale.get("Cmaj"), null, 2)}</pre> */}
-   {/* <pre className="text-secondary-50">{JSON.stringify(scales, null, 2)}</pre> */}
-   <pre className="text-secondary-50">{JSON.stringify(majorScale, null, 2)}</pre>
+
   </div>
  );
 }
