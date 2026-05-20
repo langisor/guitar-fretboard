@@ -1,7 +1,7 @@
 "use client";
 
 import { Chord, Scale, Interval, Key, Note } from "tonal";
-
+import FretboardRender from "@/guitar/components/fretboard";
 // C major scale: C D E F G A B
 
 // Formula for major scale (intervals from the tonic):
@@ -17,7 +17,7 @@ import { Chord, Scale, Interval, Key, Note } from "tonal";
 // 9 (major sixth)
 // 11 (major seventh)
 
-export default function TonalPage() {
+export default function FretboardPage() {
  const notes = Scale.get("D major").notes;
  const intervals = notes.map((note) => Interval.distance("D", note));
  console.log("notes", notes);
@@ -26,7 +26,7 @@ export default function TonalPage() {
 
  return (
   <div className="p-20">
-
+   <FretboardRender />
   </div>
  );
 }
