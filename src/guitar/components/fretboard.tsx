@@ -2,6 +2,8 @@
 
 import React, { useState, useEffect } from 'react';
 
+import { useGuitarSampler } from '../hooks/use-guitar-sampler';
+import { Note, Interval, Key } from 'tonal';
 // --- Types & Interfaces ---
 export interface FretboardProps {
  /** Standard tuning from highest to lowest string (e.g., ['E', 'B', 'G', 'D', 'A', 'E']) */
@@ -29,6 +31,7 @@ export default function FretboardRender({
  onChange,
 }: FretboardProps) {
  const [activeNotes, setActiveNotes] = useState<ActiveNote[]>([]);
+ const { playNote } = useGuitarSampler();
 
  // Notify parent component when active notes change
  useEffect(() => {
@@ -55,6 +58,10 @@ export default function FretboardRender({
      (note) => !(note.stringIndex === stringIndex && note.fretIndex === fretIndex)
     );
    } else {
+    // play the note
+    const openStringNote = initialTuning[stringIndex];
+    const noteName = Note.transpose(openStringNote, Interval.fromSemitones(fretIndex));
+    playNote(`${noteName}${4}`);
     return [...prev, { stringIndex, fretIndex }];
    }
   });
