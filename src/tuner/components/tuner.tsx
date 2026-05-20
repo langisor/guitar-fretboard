@@ -140,14 +140,14 @@ export const Tuner: FC = () => {
            <div className="flex items-center gap-2 rounded-md border p-3 bg-muted/40">
             {device ? (
              <>
-              <Mic className="h-4 w-4 text-emerald-500 flex-shrink-0" />
+              <Mic className="h-4 w-4 text-emerald-500 shrink-0" />
               <span className="truncate text-sm font-medium text-muted-foreground">
                {device}
               </span>
              </>
             ) : (
              <>
-              <MicOff className="h-4 w-4 text-destructive flex-shrink-0" />
+              <MicOff className="h-4 w-4 text-destructive shrink-0" />
               <span className="text-sm font-medium text-muted-foreground">
                No input device detected
               </span>
@@ -256,8 +256,8 @@ export const Tuner: FC = () => {
 
      <CardFooter className="pt-2">
       <div className="flex w-full items-center gap-3">
-       <Volume2 className="h-4 w-4 text-muted-foreground flex-shrink-0" />
-       <Progress value={volume} className="h-2 flex-grow" />
+       <Volume2 className="h-4 w-4 text-muted-foreground shrink-0" />
+       <Progress value={volume} className="h-2 grow" />
       </div>
      </CardFooter>
     </Card>
