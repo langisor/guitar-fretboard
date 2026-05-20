@@ -1,32 +1,30 @@
 "use client";
 
-import { Chord, Scale, Interval, Key, Note } from "tonal";
 import FretboardRender from "@/guitar/components/fretboard";
-// C major scale: C D E F G A B
-
-// Formula for major scale (intervals from the tonic):
-// W - W - H - W - W - W - H
-// where W = whole step (2 semitones), H = half step (1 semitone)
-
-// Intervals in semitones:
-// 0 (root)
-// 2 (major second)
-// 4 (major third)
-// 5 (perfect fourth)
-// 7 (perfect fifth)
-// 9 (major sixth)
-// 11 (major seventh)
 
 export default function FretboardPage() {
- const notes = Scale.get("D major").notes;
- const intervals = notes.map((note) => Interval.distance("D", note));
- console.log("notes", notes);
- console.log("intervals", intervals);
-
-
  return (
-  <div className="p-20">
-   <FretboardRender />
-  </div>
+  <main className="min-h-screen bg-slate-950 text-slate-100 flex flex-col items-center justify-center p-4 md:p-12 lg:p-20 selection:bg-amber-500 selection:text-slate-950">
+   <div className="w-full max-w-6xl flex flex-col gap-8">
+    
+    <div className="flex flex-col gap-3">
+     <div className="flex items-center gap-2">
+      <span className="h-2 w-12 rounded-full bg-gradient-to-r from-amber-500 to-emerald-500" />
+      <span className="text-xs font-bold tracking-widest text-amber-500 uppercase font-mono">Interactive Sandbox</span>
+     </div>
+     <h1 className="text-3xl md:text-5xl font-black bg-gradient-to-r from-amber-400 via-emerald-400 to-indigo-500 bg-clip-text text-transparent tracking-tight">
+      Interactive Guitar Fretboard
+     </h1>
+     <p className="text-slate-400 text-sm md:text-base max-w-2xl font-medium leading-relaxed">
+      Explore tunings, scale patterns, and chord voicings in real-time. Click on the frets (including Fret 0 / Open String) to toggle notes, visual highlight zones, and hear high-quality guitar samples.
+     </p>
+    </div>
+    
+    <div className="w-full">
+     <FretboardRender />
+    </div>
+
+   </div>
+  </main>
  );
 }
