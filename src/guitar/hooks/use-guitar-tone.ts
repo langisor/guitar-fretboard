@@ -3,8 +3,6 @@
 import { useEffect, useRef, useState } from "react";
 import * as Tone from "tone";
 
-
-
 export function useGuitarTune() {
  const [isLoaded, setIsLoaded] = useState<boolean>(false);
  const samplerRef = useRef<Tone.Sampler | null>(null);
