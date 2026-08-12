@@ -3,6 +3,7 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import dynamic from 'next/dynamic';
 import { Scale, Note } from 'tonal';
+import 'riffscore/styles.css';
 
 // Dynamic import of RiffScore to load only on client
 const RiffScore = dynamic(() => import('riffscore').then((m) => m.RiffScore), { ssr: false });
@@ -125,21 +126,31 @@ export default function ScalePractice() {
 
   function populateApi(api: any, sequence: { duration: number; pitch: string }[]) {
     try {
-      // select first measure and begin adding notes sequentially
+      // configure page layout and begin adding notes sequentially
+      api.setLayoutConfig?.({
+        viewMode: 'page',
+        pageSize: 'a4',
+        margins: 'narrow',
+        systemSpacing: 'compact',
+      });
+      api.setViewMode?.('page');
       api.select(0);
+
       sequence.forEach((evt) => {
         const durName = DURATION_NAME[evt.duration as number] || 'quarter';
         api.addNote(evt.pitch, durName);
       });
-      // switch to read-only / hide toolbar for printing
-      api.configure?.({ ui: { showToolbar: false }, interaction: { isEnabled: false } });
 
-      // allow small visual settle before invoking print view
+      // switch to read-only / hide toolbar for printing
+      if (typeof api.setLayoutConfig === 'function') {
+        api.setLayoutConfig({ viewMode: 'page' });
+      }
+      api.setViewMode?.('page');
+
+      // allow small visual settle before invoking page view if available
       setTimeout(() => {
-        // Try to switch to page view if API supports the toggle
         try {
-          const toggle = (window as any)?.riffScore?.togglePageView;
-          if (typeof toggle === 'function') toggle();
+          api.setViewMode?.('page');
         } catch (e) {
           // ignore
         }
@@ -151,41 +162,90 @@ export default function ScalePractice() {
 
   return (
     <div className="w-full max-w-4xl mx-auto p-4 bg-slate-900 rounded-xl border border-slate-800 text-slate-100">
-      <div className="flex flex-col md:flex-row gap-3 md:items-end md:justify-between">
-        <div className="flex flex-col gap-2">
-          <label className="text-xs text-slate-400">Select Scale</label>
-          <select value={selectedScale} onChange={(e) => { setSelectedScale(e.target.value); setCustomNotes(''); }} className="bg-slate-950 px-3 py-2 rounded-md">
-            {SCALE_PRESETS.map((p) => (
-              <option key={p.value} value={p.value}>{p.name}</option>
-            ))}
-          </select>
-        </div>
+      <div className="grid gap-4 md:grid-cols-[minmax(240px,280px)_1fr] md:items-end">
+        <div className="space-y-4">
+          <div className="grid gap-2">
+            <label className="text-xs font-semibold uppercase tracking-[0.18em] text-slate-400">Select Scale</label>
+            <select
+              value={selectedScale}
+              onChange={(e) => {
+                setSelectedScale(e.target.value);
+                setCustomNotes('');
+              }}
+              className="w-full rounded-xl border border-slate-800 bg-slate-950 px-3 py-2 text-sm text-slate-100 outline-none transition focus:border-amber-500"
+            >
+              {SCALE_PRESETS.map((p) => (
+                <option key={p.value} value={p.value}>{p.name}</option>
+              ))}
+            </select>
+          </div>
 
-        <div className="flex-1">
-          <label className="text-xs text-slate-400">Or custom notes (comma separated, e.g. C4,D4,E4)</label>
-          <input value={customNotes} onChange={(e) => setCustomNotes(e.target.value)} placeholder="C4,D4,E4" className="w-full bg-slate-950 px-3 py-2 rounded-md" />
-        </div>
+          <div className="grid gap-2">
+            <label className="text-xs font-semibold uppercase tracking-[0.18em] text-slate-400">Or custom notes</label>
+            <input
+              value={customNotes}
+              onChange={(e) => setCustomNotes(e.target.value)}
+              placeholder="C4,D4,E4"
+              className="w-full rounded-xl border border-slate-800 bg-slate-950 px-3 py-2 text-sm text-slate-100 outline-none transition focus:border-amber-500"
+            />
+            <p className="text-xs text-slate-500">Enter a comma-separated list of pitches to use instead of the selected scale.</p>
+          </div>
 
-        <div className="w-32">
-          <label className="text-xs text-slate-400">Measures</label>
-          <input type="number" min={1} max={32} value={measureCount} onChange={(e) => setMeasureCount(Number(e.target.value) || 1)} className="w-full bg-slate-950 px-3 py-2 rounded-md" />
-        </div>
+          <div className="grid gap-2">
+            <label className="text-xs font-semibold uppercase tracking-[0.18em] text-slate-400">Measures</label>
+            <input
+              type="number"
+              min={1}
+              max={32}
+              value={measureCount}
+              onChange={(e) => setMeasureCount(Number(e.target.value) || 1)}
+              className="w-full rounded-xl border border-slate-800 bg-slate-950 px-3 py-2 text-sm text-slate-100 outline-none transition focus:border-amber-500"
+            />
+          </div>
 
-        <div className="w-40 md:w-48">
-          <button onClick={handleGenerate} disabled={generating} className="w-full bg-amber-600 hover:bg-amber-500 text-slate-900 font-bold py-2 px-3 rounded-md">
+          <button
+            onClick={handleGenerate}
+            disabled={generating}
+            className="inline-flex w-full items-center justify-center rounded-xl bg-amber-500 px-4 py-3 text-sm font-semibold text-slate-950 transition hover:bg-amber-400 disabled:cursor-not-allowed disabled:opacity-60"
+          >
             {generating ? 'Generating…' : 'Generate A4 Score'}
           </button>
         </div>
-      </div>
 
-      <div className="mt-4 border border-slate-800/60 rounded-md bg-slate-950/30 p-2 min-h-[320px]">
-        {/* RiffScore editor instance (client only) */}
-        <div className="w-full h-full">
-          <RiffScore id={editorId} config={{ score: { staff: 'treble', measureCount, keySignature: selectedScale ? selectedScale.split(' ')[0] : undefined }, ui: { showToolbar: true } }} />
+        <div className="rounded-3xl border border-slate-800/70 bg-slate-950/70 p-3 shadow-xl shadow-slate-950/20">
+          <div className="mb-3 flex items-center justify-between gap-3 rounded-2xl border border-slate-800/60 bg-slate-900 px-3 py-2 text-sm text-slate-300">
+            <span className="font-semibold">Preview</span>
+            <span className="rounded-full bg-slate-800 px-2 py-0.5 text-xs text-slate-400">{measureCount} measures</span>
+          </div>
+          <div className="min-h-[320px] rounded-2xl bg-slate-950/80 p-2">
+            <RiffScore
+              id={editorId}
+              config={
+                {
+                  score: {
+                    staff: 'treble',
+                    measureCount,
+                    keySignature: selectedScale ? selectedScale.split(' ')[0] : undefined,
+                    layout: {
+                      viewMode: 'page',
+                      pageSize: 'a4',
+                      margins: 'narrow',
+                      systemSpacing: 'compact',
+                      staffSize: 100,
+                    },
+                  },
+                  ui: { showToolbar: true },
+                  interaction: { isEnabled: true, enableKeyboard: true, enablePlayback: true },
+                } as any
+              }
+            />
+          </div>
         </div>
       </div>
 
-      <p className="mt-2 text-xs text-slate-400">Tip: After generation, use the browser print dialog (Cmd/Ctrl+P) to print to A4/PDF. RiffScore supports MusicXML/JSON export from the toolbar.</p>
+      <p className="mt-4 text-sm text-slate-400 max-w-3xl leading-relaxed">
+        Tip: After generation, use the browser print dialog (<span className="font-semibold">Cmd/Ctrl+P</span>) to export to A4 or PDF. RiffScore also supports MusicXML/JSON export from the toolbar.
+      </p>
     </div>
   );
 }
