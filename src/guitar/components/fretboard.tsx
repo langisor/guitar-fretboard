@@ -380,26 +380,34 @@ export default function FretboardRender({
              key={`fret-${stringIdx}-${fretIdx}`}
              disabled={!isEditable}
              onClick={() => handleFretClick(stringIdx, fretIdx)}
+             aria-pressed={active}
+             title={`${noteName}${fretIdx === 0 ? ' (open)' : ` — fret ${fretIdx}`}`}
              className={`w-14 min-w-14 h-full relative flex items-center justify-center border-r-4 border-amber-700/80 bg-slate-950/50 focus:outline-none group transition-all duration-150
                          ${isEditable ? 'cursor-pointer hover:bg-slate-800/40' : 'cursor-default'}
                        `}
             >
              {/* Open String Active Indicator */}
              <span
-              className={`w-7 h-7 rounded-full flex items-center justify-center text-xs font-black transition-all z-10 duration-200 border-2
+              className={`w-7 h-7 rounded-full flex items-center justify-center text-xs font-black transition-transform transition-opacity z-10 duration-200 border-2
                           ${active
                 ? root
-                  ? 'bg-amber-500 border-amber-300 text-slate-950 scale-100 shadow-md shadow-amber-500/50'
-                  : 'bg-emerald-500 border-emerald-300 text-slate-950 scale-100 shadow-md shadow-emerald-500/50'
+                  ? 'bg-amber-500 border-amber-300 text-slate-950 scale-100 shadow-md shadow-amber-500/50 opacity-100'
+                  : 'bg-emerald-500 border-emerald-300 text-slate-950 scale-100 shadow-md shadow-emerald-500/50 opacity-100'
                 : highlighted
                   ? root
-                    ? 'scale-90 bg-amber-500/20 text-amber-400 border-amber-500/50'
-                    : 'scale-90 bg-emerald-500/10 text-emerald-400/90 border-emerald-500/30'
-                  : 'scale-0 group-hover:scale-75 group-hover:bg-slate-500/30 text-slate-300 border-slate-400/40'
+                    ? 'scale-90 bg-amber-500/20 text-amber-400 border-amber-500/50 opacity-90'
+                    : 'scale-90 bg-emerald-500/10 text-emerald-400/90 border-emerald-500/30 opacity-90'
+                  : 'scale-75 group-hover:scale-90 group-hover:opacity-100 opacity-0 bg-transparent text-slate-300 border-slate-400/40'
                }
                          `}
+              aria-hidden="true"
              >
-              {active || highlighted || isEditable ? pitchClass : ''}
+              <span className="pointer-events-none select-none">
+               {(active || highlighted)
+                ? pitchClass
+                : <span className="opacity-0 group-hover:opacity-100 transition-opacity duration-150 text-xs">{pitchClass}</span>
+               }
+              </span>
              </span>
              
              {/* Small badge to denote open string status when not active */}
@@ -416,26 +424,34 @@ export default function FretboardRender({
             key={`fret-${stringIdx}-${fretIdx}`}
             disabled={!isEditable}
             onClick={() => handleFretClick(stringIdx, fretIdx)}
+            aria-pressed={active}
+            title={`${noteName} — fret ${fretIdx}`}
             className={`flex-1 h-full relative flex items-center justify-center border-r border-slate-700/50 focus:outline-none group transition-all duration-150
                         ${isEditable ? 'cursor-pointer hover:bg-slate-800/20' : 'cursor-default'}
                       `}
            >
             {/* Active / Highlight Circle */}
             <span
-             className={`w-7 h-7 rounded-full flex items-center justify-center text-xs font-black transition-all z-10 duration-200 border-2
+             className={`w-7 h-7 rounded-full flex items-center justify-center text-xs font-black transition-transform transition-opacity z-10 duration-200 border-2
                          ${active
                ? root
-                 ? 'bg-amber-500 border-amber-300 text-slate-950 scale-100 shadow-md shadow-amber-500/50'
-                 : 'bg-emerald-500 border-emerald-300 text-slate-950 scale-100 shadow-md shadow-emerald-500/50'
+                 ? 'bg-amber-500 border-amber-300 text-slate-950 scale-100 shadow-md shadow-amber-500/50 opacity-100'
+                 : 'bg-emerald-500 border-emerald-300 text-slate-950 scale-100 shadow-md shadow-emerald-500/50 opacity-100'
                : highlighted
                  ? root
-                   ? 'scale-90 bg-amber-500/20 text-amber-400 border-amber-500/50'
-                   : 'scale-90 bg-emerald-500/10 text-emerald-400/90 border-emerald-500/30'
-                 : 'scale-0 group-hover:scale-75 group-hover:bg-slate-500/30 text-slate-300 border-slate-400/40'
+                   ? 'scale-90 bg-amber-500/20 text-amber-400 border-amber-500/50 opacity-90'
+                   : 'scale-90 bg-emerald-500/10 text-emerald-400/90 border-emerald-500/30 opacity-90'
+                 : 'scale-75 group-hover:scale-90 group-hover:opacity-100 opacity-0 bg-transparent text-slate-300 border-slate-400/40'
               }
                         `}
+             aria-hidden="true"
             >
-             {active || highlighted || isEditable ? pitchClass : ''}
+             <span className="pointer-events-none select-none">
+              {(active || highlighted)
+               ? pitchClass
+               : <span className="opacity-0 group-hover:opacity-100 transition-opacity duration-150 text-xs">{pitchClass}</span>
+              }
+             </span>
             </span>
            </button>
           );
